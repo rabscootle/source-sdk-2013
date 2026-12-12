@@ -3342,6 +3342,8 @@ bool CStatTrakIconProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 	return CResultProxy::Init( pMaterial, pKeyValues );
 }
 
+ConVar tf_statclock_icon_override( "tf_statclock_icon_override", "-1", FCVAR_CHEAT, "Overrides the displayed Stat Clock icon without changing the counter (-1 for default behavior; 0-127 cycles through killeater event types).", true, -1.0f, true, 127.0f );
+
 void CStatTrakIconProxy::OnBind( void *pC_BaseEntity )
 {
 	int nScore = 0;
@@ -3351,6 +3353,10 @@ void CStatTrakIconProxy::OnBind( void *pC_BaseEntity )
 
 	// The atlas is 16 columns by 8 rows, ordered by kill_eater_event_t.
 	int nEventIndex = clamp( (int)eEventType, 0, 127 );
+	int nIconOverride = tf_statclock_icon_override.GetInt();
+	if ( nIconOverride >= 0 )
+		nEventIndex = nIconOverride;
+
 	float flIconScaleX = 1.0f / 16.0f;
 	float flIconScaleY = 1.0f / 8.0f;
 	float flIconOffsetX = ( nEventIndex % 16 ) * flIconScaleX;

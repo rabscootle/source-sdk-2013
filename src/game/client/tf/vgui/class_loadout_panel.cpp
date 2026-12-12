@@ -235,8 +235,8 @@ CLoadoutItemOptionsPanel::CLoadoutItemOptionsPanel( Panel *parent, const char *p
 	m_pSetStyleButton->AddActionSignalTarget( this );
 	m_pStatTrakDisplayHeader = new CExLabel( m_pListPanel, "StatTrakDisplayHeader", "Stat Clock" );
 	m_pStatTrakDisplayHeader->SetContentAlignment( vgui::Label::a_west );
-	// Selection changes require a GC request; do not modify item attributes locally.
 	m_pStatTrakDisplayComboBox = new vgui::ComboBox( m_pListPanel, "StatTrakDisplayComboBox", GetKillEaterAttrCount(), false );
+	m_pStatTrakDisplayComboBox->AddActionSignalTarget( this );
 }
 
 //-----------------------------------------------------------------------------
@@ -322,6 +322,29 @@ void CLoadoutItemOptionsPanel::OnMessage( const KeyValues* pParams, vgui::VPANEL
 	}
 
 	BaseClass::OnMessage( pParams, hFromPanel );
+}
+
+//-----------------------------------------------------------------------------
+void CLoadoutItemOptionsPanel::OnStatTrakDisplayChanged( vgui::Panel *panel )
+{
+	if ( panel != m_pStatTrakDisplayComboBox )
+		return;
+
+	CEconItemView *pItem = GetItem();
+	if ( !ItemHasAttachedStatClock( pItem ) || pItem->GetItemID() == INVALID_ITEM_ID || GetStatClockCounterCount( pItem ) < 2 )
+		return;
+
+	KeyValues *pUserData = m_pStatTrakDisplayComboBox->GetActiveItemUserData();
+	if ( !pUserData )
+		return;
+
+	int iDisplaySlot = pUserData->GetInt( "kill_eater_slot", -1 );
+	if ( !BIsValidKillEaterSlotForItem( pItem, iDisplaySlot ) )
+		return;
+
+	// TODO: Send pItem->GetItemID() and iDisplaySlot to the GC to add/update/remove "stattrak display override" attribute
+	// "stattrakdisplay override" is a uint32 attribute that stores the index of the Kill Eater slot to display on the Stat Clock model
+	// 0 - default slots; 1-2 - additional built in slots; 3-5 - strange part slots
 }
 
 //-----------------------------------------------------------------------------
@@ -442,7 +465,7 @@ void CLoadoutItemOptionsPanel::AddControlsStatTrakDisplay( void )
 		if ( iRow > 0 )
 		{
 			m_pStatTrakDisplayComboBox->SetNumberOfEditLines( iRow );
-			m_pStatTrakDisplayComboBox->ActivateItemByRow( iSelectedRow );
+			m_pStatTrakDisplayComboBox->SilentActivateItemByRow( iSelectedRow );
 			m_pStatTrakDisplayHeader->SetVisible( true );
 			m_pStatTrakDisplayComboBox->SetVisible( true );
 			m_pListPanel->AddItem( NULL, m_pStatTrakDisplayHeader );

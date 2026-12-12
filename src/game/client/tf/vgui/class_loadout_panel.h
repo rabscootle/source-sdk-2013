@@ -40,6 +40,8 @@ public:
 
 private:
 
+	MESSAGE_FUNC_PTR( OnStatTrakDisplayChanged, "TextChanged", panel );
+
 	void AddControlsParticleEffect( void ) const;
 	void AddControlsStatTrakDisplay( void );
 	void AddControlsSetStyle( void ) const;
