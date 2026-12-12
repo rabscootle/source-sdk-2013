@@ -3357,17 +3357,10 @@ void CStatTrakIconProxy::OnBind( void *pC_BaseEntity )
 	if ( nIconOverride >= 0 )
 		nEventIndex = nIconOverride;
 
-	float flIconScaleX = 1.0f / 16.0f;
-	float flIconScaleY = 1.0f / 8.0f;
-	float flIconOffsetX = ( nEventIndex % 16 ) * flIconScaleX;
-	float flIconOffsetY = ( nEventIndex / 16 ) * flIconScaleY;
-
-	VMatrix mat, temp;
-	MatrixBuildScale( mat, flIconScaleX, flIconScaleY, 1.0f );
-	MatrixBuildTranslation( temp, flIconOffsetX, flIconOffsetY, 0.0f );
-	MatrixMultiply( temp, mat, mat );
-
-	m_pResult->SetMatrixValue( mat );
+	// Calc offset indexes so we can set the correct icon
+	float flIconOffsetX = ( nEventIndex % 16 ) / 16.0f;
+	float flIconOffsetY = ( nEventIndex / 16 ) / 8.0f;
+	m_pResult->SetVecValue( flIconOffsetX, flIconOffsetY, 0.0f );
 
 	if ( ToolsEnabled() )
 	{
