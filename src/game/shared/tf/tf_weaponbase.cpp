@@ -6815,7 +6815,7 @@ void CTFWeaponBase::UpdateAllViewmodelAddons( void )
 	}
 }
 
-ConVar tf_statclock_force_sad( "tf_statclock_force_sad", "0", FCVAR_CHEAT, "Force the Stat Clock's sad skin regardless of item ownership." );
+ConVar tf_statclock_force_sad( "tf_statclock_force_sad", "0", FCVAR_DEVELOPMENTONLY, "Force the Stat Clock's sad skin regardless of item ownership." );
 
 // StatTrak Module Testing
 void CTFWeaponBase::AddStatTrakModel( CEconItemView *pItem, int nStatTrakType, AccountID_t holderAcctId )

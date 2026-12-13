@@ -3138,7 +3138,7 @@ bool CStatTrakDigitProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 	return true;
 }
 
-ConVar tf_statclock_display_override( "tf_statclock_display_override", "-1", FCVAR_CHEAT, "Overrides displayed Stat Clock counter without attributes (-1 for default behavior;  0-5 override to a specific counter; invalid slots default to 0)", true, -1.0f, true, 5.0f );
+ConVar tf_statclock_display_override( "tf_statclock_display_override", "-1", FCVAR_DEVELOPMENTONLY, "Overrides displayed Stat Clock counter without attributes (-1 for default behavior;  0-5 override to a specific counter; invalid slots default to 0)", true, -1.0f, true, 5.0f );
 
 // "stattrak display override" stores the zero-based Kill Eater attribute slot
 // that both the digit and icon proxies should display. If the attribute is
@@ -3342,7 +3342,7 @@ bool CStatTrakIconProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 	return CResultProxy::Init( pMaterial, pKeyValues );
 }
 
-ConVar tf_statclock_icon_override( "tf_statclock_icon_override", "-1", FCVAR_CHEAT, "Overrides the displayed Stat Clock icon without changing the counter (-1 for default behavior; 0-127 cycles through killeater event types).", true, -1.0f, true, 127.0f );
+ConVar tf_statclock_icon_override( "tf_statclock_icon_override", "-1", FCVAR_DEVELOPMENTONLY, "Overrides the displayed Stat Clock icon without changing the counter (-1 for default behavior; 0-127 cycles through killeater event types).", true, -1.0f, true, 127.0f );
 
 void CStatTrakIconProxy::OnBind( void *pC_BaseEntity )
 {
